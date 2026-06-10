@@ -413,6 +413,230 @@
   .name-suggestion:active { transform: scale(0.95); }
   .name-suggestion:hover { border-color: var(--primary); color: var(--primary); }
 
+  /* Onboarding */
+  .onboarding-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(160deg, var(--primary) 0%, var(--secondary) 100%);
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    color: white;
+  }
+
+  .onboarding-overlay.hidden { display: none; }
+
+  .onboarding-card {
+    background: white;
+    border-radius: 28px;
+    padding: 36px 28px 28px;
+    width: 100%;
+    max-width: 400px;
+    max-height: 85dvh;
+    overflow-y: auto;
+    color: var(--text-dark);
+    box-shadow: 0 12px 48px rgba(0,0,0,0.2);
+    animation: convFadeIn 0.4s ease;
+  }
+
+  .ob-step { display: none; }
+  .ob-step.active { display: block; animation: convFadeIn 0.3s ease; }
+
+  .ob-title {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--text-dark);
+  }
+
+  .ob-subtitle {
+    font-size: 15px;
+    color: var(--text-light);
+    margin-bottom: 24px;
+    line-height: 1.4;
+  }
+
+  .ob-input {
+    width: 100%;
+    padding: 16px 18px;
+    border: 2px solid #F0E8E9;
+    border-radius: var(--radius-sm);
+    font-size: 18px;
+    color: var(--text-dark);
+    background: var(--bg);
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    margin-bottom: 16px;
+  }
+
+  .ob-input:focus { border-color: var(--primary); background: white; }
+
+  .ob-logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .ob-logo-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 24px;
+    border: 3px dashed #E0D5D6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--bg);
+    transition: border-color 0.2s;
+  }
+
+  .ob-logo-preview:active { border-color: var(--primary); }
+  .ob-logo-preview img { width: 100%; height: 100%; object-fit: cover; }
+  .ob-logo-preview .ob-logo-icon { font-size: 36px; color: var(--text-light); }
+
+  .ob-logo-btn {
+    padding: 10px 24px;
+    border-radius: 10px;
+    border: 2px solid #F0E8E9;
+    background: white;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-mid);
+    cursor: pointer;
+  }
+
+  .ob-progress {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .ob-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #E0D5D6;
+    transition: all 0.3s ease;
+  }
+
+  .ob-dot.active {
+    width: 24px;
+    border-radius: 4px;
+    background: var(--primary);
+  }
+
+  .ob-dot.done { background: var(--primary); }
+
+  .ob-next-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: transform 0.15s;
+  }
+
+  .ob-next-btn:active { transform: scale(0.97); }
+
+  .ob-skip-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-light);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+
+  /* Time picker */
+  .time-picker-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+
+  .time-picker-fields {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .time-hour-input,
+  .time-min-input {
+    width: 64px;
+    padding: 16px 8px;
+    border: 2px solid #F0E8E9;
+    border-radius: var(--radius-sm);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    background: var(--bg);
+    outline: none;
+    text-align: center;
+    font-family: inherit;
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    transition: border-color 0.2s;
+  }
+
+  .time-hour-input:focus,
+  .time-min-input:focus {
+    border-color: var(--primary);
+    background: white;
+  }
+
+  .time-hour-input::-webkit-inner-spin-button,
+  .time-min-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+  .time-sep {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-light);
+  }
+
+  .time-period-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .period-btn {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 2px solid #F0E8E9;
+    background: white;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .period-btn:active { transform: scale(0.95); }
+
+  .period-btn.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
   .week-view-toggle {
     width: 40px;
     height: 40px;
@@ -484,7 +708,7 @@
     color: var(--text-light);
     text-align: right;
     border-right: 1.5px solid #F0E8E9;
-    height: 52px;
+    height: 64px;
     display: flex;
     align-items: flex-start;
     justify-content: flex-end;
@@ -493,11 +717,11 @@
   }
 
   .cal-cell {
-    height: 52px;
+    height: 64px;
     border-bottom: 1px solid #F5F0F0;
     border-right: 1px solid #F5F0F0;
     position: relative;
-    padding: 2px;
+    padding: 3px;
     cursor: pointer;
   }
 
@@ -510,15 +734,18 @@
   .cal-event {
     background: var(--primary);
     color: white;
-    font-size: 10px;
-    font-weight: 600;
-    padding: 2px 5px;
-    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 6px;
+    border-radius: 6px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    line-height: 1.4;
+    line-height: 1.3;
     cursor: pointer;
+    height: calc(100% - 4px);
+    display: flex;
+    align-items: center;
   }
 
   .cal-event:active { opacity: 0.8; }
@@ -938,6 +1165,48 @@
   }
   .add-service-btn:active { transform: scale(0.95); }
 
+  .logout-btn {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #FDE8EC;
+    border-radius: var(--radius-sm);
+    background: white;
+    color: #D4405A;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: transform 0.15s;
+  }
+
+  .logout-btn:active { transform: scale(0.97); background: #FDE8EC; }
+
+  .duration-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .duration-chip {
+    padding: 12px 18px;
+    border-radius: 30px;
+    border: 2px solid #F0E8E9;
+    background: white;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .duration-chip:active { transform: scale(0.96); }
+
+  .duration-chip.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
   /* iOS-style date picker */
   .date-picker-ios {
     display: flex;
@@ -1149,6 +1418,74 @@
 </head>
 <body>
 
+<!-- ONBOARDING -->
+<div class="onboarding-overlay" id="onboardingOverlay">
+  <div class="onboarding-card">
+    <div class="ob-progress" id="obProgress"></div>
+
+    <!-- Step 1: Nome da empresa -->
+    <div class="ob-step active" id="obStep0">
+      <div class="ob-title">Qual o nome da sua empresa?</div>
+      <div class="ob-subtitle">Pode ser o nome do seu studio, salão ou como suas clientes te conhecem.</div>
+      <input class="ob-input" type="text" id="obBusiness" placeholder="Ex: Ana Beauty Studio">
+      <button class="ob-next-btn" onclick="obNext(0)">Próximo</button>
+      <button class="ob-skip-btn" onclick="obNext(0, true)">Pular</button>
+    </div>
+
+    <!-- Step 2: Seu nome -->
+    <div class="ob-step" id="obStep1">
+      <div class="ob-title">E o seu nome?</div>
+      <div class="ob-subtitle">Vai aparecer na saudação toda vez que abrir o app.</div>
+      <input class="ob-input" type="text" id="obName" placeholder="Ex: Ana">
+      <button class="ob-next-btn" onclick="obNext(1)">Próximo</button>
+      <button class="ob-skip-btn" onclick="obNext(1, true)">Pular</button>
+    </div>
+
+    <!-- Step 3: Logo -->
+    <div class="ob-step" id="obStep2">
+      <div class="ob-title">Tem uma logo?</div>
+      <div class="ob-subtitle">Ela vai aparecer no topo do app. Pode adicionar depois também.</div>
+      <div class="ob-logo-area">
+        <div class="ob-logo-preview" id="obLogoPreview" onclick="document.getElementById('obLogoInput').click()">
+          <span class="ob-logo-icon">+</span>
+        </div>
+        <input type="file" id="obLogoInput" accept="image/*" style="display:none" onchange="obHandleLogo(event)">
+        <button class="ob-logo-btn" onclick="document.getElementById('obLogoInput').click()">Escolher foto</button>
+      </div>
+      <button class="ob-next-btn" onclick="obNext(2)">Próximo</button>
+      <button class="ob-skip-btn" onclick="obNext(2, true)">Pular</button>
+    </div>
+
+    <!-- Step 4: Serviços -->
+    <div class="ob-step" id="obStep3">
+      <div class="ob-title">Seus serviços</div>
+      <div class="ob-subtitle">Revise os serviços que você oferece. Pode adicionar ou remover.</div>
+      <div class="service-list" id="obServiceList"></div>
+      <div class="add-service-row" style="margin-top:10px;margin-bottom:16px">
+        <input class="add-service-input" type="text" id="obNewService" placeholder="Novo serviço...">
+        <button class="add-service-btn" onclick="obAddService()">+</button>
+      </div>
+      <button class="ob-next-btn" onclick="obNext(3)">Próximo</button>
+    </div>
+
+    <!-- Step 5: Duração -->
+    <div class="ob-step" id="obStep4">
+      <div class="ob-title">Tempo por atendimento</div>
+      <div class="ob-subtitle">Quanto tempo em média dura cada atendimento? Isso ajuda a evitar conflitos de horário.</div>
+      <div class="duration-options" id="obDurationOptions"></div>
+      <button class="ob-next-btn" style="margin-top:20px" onclick="obNext(4)">Próximo</button>
+    </div>
+
+    <!-- Step 6: Tema -->
+    <div class="ob-step" id="obStep5">
+      <div class="ob-title">Escolha seu tema</div>
+      <div class="ob-subtitle">As cores do seu app. Pode mudar quando quiser nas configurações.</div>
+      <div class="color-themes" id="obColorThemes"></div>
+      <button class="ob-next-btn" style="margin-top:20px" onclick="obFinish()">Começar a usar</button>
+    </div>
+  </div>
+</div>
+
 <div class="header" id="mainHeader">
   <div class="header-top">
     <div class="header-left">
@@ -1234,6 +1571,11 @@
   </div>
 
   <div class="settings-section">
+    <h3>Tempo médio por atendimento</h3>
+    <div class="duration-options" id="durationOptions"></div>
+  </div>
+
+  <div class="settings-section">
     <h3>Serviços da empresa</h3>
     <div class="service-list" id="serviceList"></div>
     <div class="add-service-row">
@@ -1241,6 +1583,8 @@
       <button class="add-service-btn" onclick="addCustomService()">+</button>
     </div>
   </div>
+
+  <button class="logout-btn" onclick="confirmLogout()">Sair da conta</button>
 </div>
 
 <button class="fab-today" id="fabToday" onclick="goToToday()" style="display:none" aria-label="Ir para hoje"></button>
@@ -1293,7 +1637,18 @@
         <div class="conv-avatar">🕐</div>
         <div class="conv-text">Que horas?</div>
       </div>
-      <input type="time" class="conv-input" id="inputTime">
+      <div class="time-picker-row">
+        <div class="time-picker-fields">
+          <input type="number" class="time-hour-input" id="inputHour" placeholder="00" min="1" max="12" inputmode="numeric">
+          <span class="time-sep">:</span>
+          <input type="number" class="time-min-input" id="inputMin" placeholder="00" min="0" max="59" step="5" inputmode="numeric">
+        </div>
+        <div class="time-period-toggle">
+          <button class="period-btn active" id="periodManha" onclick="selectPeriod('manha')">Manhã</button>
+          <button class="period-btn" id="periodTarde" onclick="selectPeriod('tarde')">Tarde</button>
+        </div>
+      </div>
+      <input type="hidden" id="inputTime">
 
       <details class="extra-fields" style="margin-top:16px">
         <summary class="extra-fields-toggle">Mais detalhes (opcional)</summary>
@@ -1393,6 +1748,7 @@ let currentDate = new Date();
 let currentWeekStart = getWeekStart(new Date());
 let currentView = 'day';
 let selectedService = '';
+let selectedPeriod = 'manha';
 let settings = loadSettings();
 
 function loadSettings() {
@@ -1405,6 +1761,7 @@ function loadSettings() {
     businessName: '',
     logo: null,
     themeId: 'rose',
+    avgDuration: 120,
     services: JSON.parse(JSON.stringify(DEFAULT_SERVICES))
   };
 }
@@ -1565,7 +1922,7 @@ function renderWeek() {
     (weekTotal>0?'<div class="summary-pill"><span class="count">R$ '+weekTotal.toFixed(0)+'</span> na semana</div>':'');
 
   if (weekGridMode) {
-    const startHour = 7, endHour = 21;
+    const startHour = 9, endHour = 21;
     let html = '<div class="cal-grid-wrapper"><div class="cal-grid">';
 
     html += '<div class="cal-header-cell"></div>';
@@ -1712,21 +2069,49 @@ function selectService(btn) {
   selectedService = btn.dataset.service;
 }
 
+function selectPeriod(p) {
+  selectedPeriod = p;
+  document.getElementById('periodManha').classList.toggle('active', p === 'manha');
+  document.getElementById('periodTarde').classList.toggle('active', p === 'tarde');
+}
+
+function getTimeFrom12h() {
+  let h = parseInt(document.getElementById('inputHour').value, 10);
+  const m = parseInt(document.getElementById('inputMin').value, 10) || 0;
+  if (isNaN(h)) return '';
+  if (selectedPeriod === 'tarde' && h < 12) h += 12;
+  if (selectedPeriod === 'manha' && h === 12) h = 0;
+  return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0');
+}
+
 function clearForm() {
-  ['inputName','inputTime','inputPrice','inputAddress','inputNotes'].forEach(id => document.getElementById(id).value = '');
+  ['inputName','inputPrice','inputAddress','inputNotes'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('inputHour').value = '';
+  document.getElementById('inputMin').value = '';
+  document.getElementById('inputTime').value = '';
   selectedService = '';
+  selectedPeriod = 'manha';
+  selectPeriod('manha');
 }
 
 function saveAppointment() {
   const name = document.getElementById('inputName').value.trim();
   const pickedDate = getPickerDate();
   const date = pickedDate.year + '-' + String(pickedDate.month + 1).padStart(2,'0') + '-' + String(pickedDate.day).padStart(2,'0');
-  const time = document.getElementById('inputTime').value;
+  const time = getTimeFrom12h();
   const price = document.getElementById('inputPrice').value;
   const address = document.getElementById('inputAddress').value.trim();
   const notes = document.getElementById('inputNotes').value.trim();
 
   if (!name) { document.getElementById('inputName').style.borderColor='var(--primary)'; document.getElementById('inputName').focus(); return; }
+
+  if (time) {
+    const conflict = findConflict(date, time, null);
+    if (conflict) {
+      showConflictAlert(conflict.name, conflict.time);
+      return;
+    }
+  }
 
   const appt = {
     id: Date.now().toString(36)+Math.random().toString(36).slice(2,6),
@@ -1769,6 +2154,7 @@ function confirmDelete(id) {
 
 function closeConfirm() {
   document.getElementById('confirmOverlay').classList.remove('show');
+  document.querySelector('.confirm-btn.remove').style.display = '';
 }
 
 function escapeHtml(str) { const d = document.createElement('div'); d.textContent = str; return d.innerHTML; }
@@ -1915,8 +2301,18 @@ function confirmReschedule() {
   if (!a) return;
 
   const p = reschedulePickerState;
-  a.date = p.year + '-' + String(p.month + 1).padStart(2,'0') + '-' + String(p.day).padStart(2,'0');
+  const newDate = p.year + '-' + String(p.month + 1).padStart(2,'0') + '-' + String(p.day).padStart(2,'0');
   const newTime = document.getElementById('rescheduleTime').value;
+
+  if (newTime) {
+    const conflict = findConflict(newDate, newTime, activeApptId);
+    if (conflict) {
+      showConflictAlert(conflict.name, conflict.time);
+      return;
+    }
+  }
+
+  a.date = newDate;
   if (newTime) a.time = newTime;
 
   saveToStorage(appts);
@@ -1964,6 +2360,7 @@ function renderSettingsPage() {
     '<div class="theme-name">'+t.name+'</div></button>'
   ).join('');
 
+  renderDurationOptions('durationOptions', 'selectDuration');
   renderServiceSettings();
 }
 
@@ -2004,6 +2401,28 @@ function selectTheme(id) {
   saveSettings();
   applyTheme();
   renderSettingsPage();
+}
+
+const DURATION_OPTIONS = [
+  { value: 30, label: '30 min' },
+  { value: 60, label: '1 hora' },
+  { value: 90, label: '1h30' },
+  { value: 120, label: '2 horas' },
+  { value: 150, label: '2h30' },
+  { value: 180, label: '3 horas' },
+];
+
+function renderDurationOptions(containerId, onSelect) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = DURATION_OPTIONS.map(d =>
+    '<button class="duration-chip' + (settings.avgDuration === d.value ? ' active' : '') + '" onclick="' + onSelect + '(' + d.value + ')">' + d.label + '</button>'
+  ).join('');
+}
+
+function selectDuration(val) {
+  settings.avgDuration = val;
+  saveSettings();
+  renderDurationOptions('durationOptions', 'selectDuration');
 }
 
 function renderServiceSettings() {
@@ -2153,10 +2572,182 @@ function updatePickerState(colId, value) {
   else if (colId === 'pickerYear') pickerState.year = value;
 }
 
+// ===== ONBOARDING =====
+const OB_STEPS = 6;
+let obCurrentStep = 0;
+let obLogo = null;
+
+function obRenderProgress() {
+  let html = '';
+  for (let i = 0; i < OB_STEPS; i++) {
+    const cls = i === obCurrentStep ? 'active' : (i < obCurrentStep ? 'done' : '');
+    html += '<div class="ob-dot ' + cls + '"></div>';
+  }
+  document.getElementById('obProgress').innerHTML = html;
+}
+
+function obShowStep(n) {
+  obCurrentStep = n;
+  for (let i = 0; i < OB_STEPS; i++) {
+    document.getElementById('obStep' + i).classList.toggle('active', i === n);
+  }
+  obRenderProgress();
+}
+
+function obNext(step, skip) {
+  if (step === 0 && !skip) {
+    const val = document.getElementById('obBusiness').value.trim();
+    if (val) settings.businessName = val;
+  }
+  if (step === 1 && !skip) {
+    const val = document.getElementById('obName').value.trim();
+    if (val) settings.name = val;
+  }
+  if (step === 2) {
+    if (obLogo) settings.logo = obLogo;
+  }
+  obShowStep(step + 1);
+  if (step + 1 === 3) obRenderServices();
+  if (step + 1 === 4) renderDurationOptions('obDurationOptions', 'obSelectDuration');
+  if (step + 1 === 5) obRenderThemes();
+}
+
+function obSelectDuration(val) {
+  settings.avgDuration = val;
+  renderDurationOptions('obDurationOptions', 'obSelectDuration');
+}
+
+function obHandleLogo(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    obLogo = ev.target.result;
+    document.getElementById('obLogoPreview').innerHTML = '<img src="' + obLogo + '" alt="Logo">';
+  };
+  reader.readAsDataURL(file);
+}
+
+function obRenderServices() {
+  document.getElementById('obServiceList').innerHTML = settings.services.map((s, i) =>
+    '<div class="service-item">' +
+    '<span class="service-item-icon">' + s.icon + '</span>' +
+    '<span class="service-item-name">' + s.name + '</span>' +
+    (settings.services.length > 1 ?
+      '<button class="service-item-delete" onclick="obRemoveService(' + i + ')">✕</button>' : '') +
+    '</div>'
+  ).join('');
+}
+
+function obAddService() {
+  const input = document.getElementById('obNewService');
+  const name = input.value.trim();
+  if (!name) return;
+  const id = name.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'') + '-' + Date.now().toString(36).slice(-4);
+  const icons = ['💇','💆','🌸','🎀','💎','🪷','🧴','🩷','✨','⭐'];
+  const icon = icons[settings.services.length % icons.length];
+  settings.services.push({ id, name, icon });
+  input.value = '';
+  obRenderServices();
+}
+
+function obRemoveService(i) {
+  if (settings.services.length <= 1) return;
+  settings.services.splice(i, 1);
+  obRenderServices();
+}
+
+function obRenderThemes() {
+  document.getElementById('obColorThemes').innerHTML = COLOR_THEMES.map(t =>
+    '<button class="color-theme-btn ' + (settings.themeId === t.id ? 'active' : '') + '" style="background:' + t.bg + '" onclick="obSelectTheme(\'' + t.id + '\')">' +
+    '<div class="theme-dots"><div class="theme-dot" style="background:' + t.primary + '"></div><div class="theme-dot" style="background:' + t.secondary + '"></div></div>' +
+    '<div class="theme-name">' + t.name + '</div></button>'
+  ).join('');
+}
+
+function obSelectTheme(id) {
+  settings.themeId = id;
+  applyTheme();
+  obRenderThemes();
+}
+
+function obFinish() {
+  settings.onboarded = true;
+  saveSettings();
+  document.getElementById('onboardingOverlay').classList.add('hidden');
+  renderHeaderLogo();
+  renderDay();
+}
+
+function timeToMinutes(t) {
+  if (!t) return null;
+  const [h, m] = t.split(':').map(Number);
+  return h * 60 + m;
+}
+
+function findConflict(date, time, excludeId) {
+  const dur = settings.avgDuration || 120;
+  const newStart = timeToMinutes(time);
+  if (newStart === null) return null;
+  const newEnd = newStart + dur;
+  const appts = getAppointments();
+  return appts.find(a => {
+    if (a.id === excludeId) return false;
+    if (a.date !== date || !a.time) return false;
+    const aStart = timeToMinutes(a.time);
+    if (aStart === null) return false;
+    const aEnd = aStart + dur;
+    return newStart < aEnd && newEnd > aStart;
+  }) || null;
+}
+
+function showConflictAlert(clientName, time) {
+  document.querySelector('.confirm-icon').textContent = '⚠️';
+  document.querySelector('.confirm-title').textContent = 'Horário ocupado';
+  document.getElementById('confirmMsg').textContent = formatTime(time) + ' já está reservado para ' + clientName + '. Escolha outro horário.';
+  document.querySelector('.confirm-btn.keep').textContent = 'Entendi';
+  document.querySelector('.confirm-btn.remove').style.display = 'none';
+  document.getElementById('confirmDeleteBtn').onclick = function() {};
+  document.getElementById('confirmOverlay').classList.add('show');
+}
+
+function closeConfirmAndReset() {
+  document.getElementById('confirmOverlay').classList.remove('show');
+  document.querySelector('.confirm-btn.remove').style.display = '';
+}
+
+function confirmLogout() {
+  document.getElementById('confirmMsg').textContent = 'Todos os seus dados serão apagados e você voltará para a tela inicial.';
+  document.querySelector('.confirm-title').textContent = 'Sair da conta?';
+  document.querySelector('.confirm-icon').textContent = '👋';
+  document.querySelector('.confirm-btn.keep').textContent = 'Ficar';
+  document.querySelector('.confirm-btn.remove').textContent = 'Sair';
+  document.getElementById('confirmDeleteBtn').onclick = function() {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(SETTINGS_KEY);
+    settings = loadSettings();
+    applyTheme();
+    closeConfirm();
+    closeSettings();
+    checkOnboarding();
+  };
+  document.getElementById('confirmOverlay').classList.add('show');
+}
+
+function checkOnboarding() {
+  if (!settings.onboarded) {
+    document.getElementById('onboardingOverlay').classList.remove('hidden');
+    obShowStep(0);
+  } else {
+    document.getElementById('onboardingOverlay').classList.add('hidden');
+  }
+}
+
 // INIT
 applyTheme();
 renderHeaderLogo();
 renderDay();
+checkOnboarding();
 </script>
 </body>
 </html>
